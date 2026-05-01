@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Store - Thêm Thú Cưng</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input { padding: 8px; width: 250px; border: 1px solid #ccc; border-radius: 4px; }
+        /* CSS in lỗi MÀU ĐỎ */
+        .text-danger { color: red; font-size: 0.9em; display: block; margin-top: 5px; }
+        .text-success { color: green; font-weight: bold; font-size: 1.1em; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<h2>Thêm Mới Thú Cưng</h2>
+
+<!-- Thông báo thành công -->
+<p class="text-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+<!-- Bắt đầu Form -->
+<form th:action="@{/pet/add}" th:object="${pet}" method="post">
+
+    <div class="form-group">
+        <label for="petName">Tên thú cưng:</label>
+        <input type="text" id="petName" th:field="*{petName}" placeholder="Nhập tên..." />
+        <span class="text-danger" th:if="${#fields.hasErrors('petName')}" th:errors="*{petName}"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="age">Tuổi:</label>
+        <input type="number" id="age" th:field="*{age}" placeholder="Nhập tuổi..." />
+        <span class="text-danger" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="petCode">Mã thú cưng:</label>
+        <input type="text" id="petCode" th:field="*{petCode}" placeholder="VD: PET_DOG01" />
+        <span class="text-danger" th:if="${#fields.hasErrors('petCode')}" th:errors="*{petCode}"></span>
+    </div>
+
+    <button type="submit">Thêm Thú Cưng</button>
+</form>
+
+</body>
+</html>
